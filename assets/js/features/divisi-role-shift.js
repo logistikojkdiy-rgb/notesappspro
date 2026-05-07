@@ -1,0 +1,1 @@
+window.NotesOrg={openDivisi(){navigasiAdmin("adminDivisi")},openWizard(){navigasiAdmin("adminWizardDivisi")},openShift(){navigasiAdmin("adminShift")},openRole(){navigasiAdmin("adminRolePermissionV72")},openAddon(){navigasiAdmin("adminAddonDivisiV72")}};

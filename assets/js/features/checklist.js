@@ -1,0 +1,1 @@
+window.NotesChecklist={openBuilder(){navigasiAdmin("adminChecklistBuilderV72")},openReports(){navigasiAdmin("adminChecklistReportsV72")},openUserChecklist(){navigasiUser("userChecklistV72")}};

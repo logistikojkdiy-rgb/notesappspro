@@ -1,0 +1,1 @@
+window.NotesReports={openCenter(){navigasiAdmin("adminLaporan")},openChecklist(){navigasiAdmin("adminChecklistReportsV72")}};

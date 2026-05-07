@@ -1,0 +1,206 @@
+/* notesEnhancementStyle */
+.menu-locked {
+    opacity: .45 !important;
+    filter: grayscale(1);
+    cursor: not-allowed !important;
+    pointer-events: auto !important;
+  }
+  .menu-locked::after {
+    content: "Terkunci";
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 900;
+    color: #fbbf24;
+  }
+  .gate-banner {
+    background: linear-gradient(135deg, rgba(0,113,189,.12), rgba(10,25,47,.08));
+    border: 1px solid rgba(0,113,189,.22);
+    border-radius: 24px;
+    padding: 18px;
+  }
+  .dark .gate-banner {
+    background: linear-gradient(135deg, rgba(0,113,189,.22), rgba(15,23,42,.75));
+    border-color: rgba(59,130,246,.35);
+  }
+  .geo-card {
+    border-radius: 22px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+  }
+  .dark .geo-card {
+    border-color: #1e293b;
+    background: #0f172a;
+  }
+  .geo-radar {
+    width: 150px;
+    height: 150px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(0,113,189,.24) 0 18%, rgba(0,113,189,.14) 19% 40%, rgba(0,113,189,.08) 41% 62%, rgba(0,113,189,.03) 63% 100%);
+    border: 2px dashed rgba(0,113,189,.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+  }
+  .geo-radar i {
+    font-size: 46px;
+    color: #0071BD;
+  }
+  .attendance-timeline {
+    position: relative;
+    padding-left: 26px;
+  }
+  .attendance-timeline::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: #cbd5e1;
+  }
+  .attendance-step {
+    position: relative;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    background: #f8fafc;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .dark .attendance-step {
+    background: #020617;
+    border-color: #1e293b;
+  }
+  .attendance-step::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 16px;
+    width: 13px;
+    height: 13px;
+    border-radius: 999px;
+    background: #0071BD;
+    border: 2px solid #fff;
+  }
+  .thumb-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .thumb-img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 18px rgba(15,23,42,.08);
+    cursor: zoom-in;
+    background: #f8fafc;
+  }
+  .thumb-more {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    border: 1px dashed #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #475569;
+    background: #f8fafc;
+  }
+  .report-template-chip {
+    border: 1px solid #dbeafe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dark .report-template-chip {
+    border-color: #1e3a8a;
+    background: rgba(30,58,138,.3);
+    color: #bfdbfe;
+  }
+  .pwa-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    z-index: 100000;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 30px 80px rgba(15,23,42,.22);
+    padding: 16px;
+    display: none;
+  }
+  .dark .pwa-banner {
+    background: #0f172a;
+    border-color: #334155;
+  }
+  .pwa-banner.show {
+    display: block;
+    animation: slideUp .22s ease both;
+  }
+  .fullscreen-warning {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100001;
+    display: none;
+    padding: 12px 16px;
+    border-radius: 999px;
+    background: #991b1b;
+    color: #fff;
+    font-weight: 900;
+    box-shadow: 0 20px 50px rgba(153,27,27,.35);
+  }
+  .fullscreen-warning.show {
+    display: block;
+  }
+  .overtime-meter {
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .overtime-meter > div {
+    height: 100%;
+    background: linear-gradient(90deg, #0071BD, #22c55e);
+    border-radius: 999px;
+  }
+  .mini-map {
+    min-height: 220px;
+    border-radius: 22px;
+    border: 1px solid #e2e8f0;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(0,113,189,.16), transparent 24%),
+      linear-gradient(90deg, rgba(148,163,184,.18) 1px, transparent 1px),
+      linear-gradient(rgba(148,163,184,.18) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -100%);
+    color: #dc2626;
+    font-size: 38px;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.25));
+  }
+  .table-pro th {
+    white-space: nowrap;
+  }
+  .table-pro td {
+    vertical-align: middle;
+  }

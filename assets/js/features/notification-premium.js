@@ -1,0 +1,1 @@
+window.NotesNotification={openBroadcast(){navigasiAdmin("adminBroadcast")}};

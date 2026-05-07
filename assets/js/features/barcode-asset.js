@@ -1,0 +1,1 @@
+window.NotesBarcodeAsset={openAdmin(){navigasiAdmin("adminBarcodeAssetV72")},openScan(){navigasiUser("userScanRoomV72")}};

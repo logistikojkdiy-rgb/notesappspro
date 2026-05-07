@@ -1,0 +1,16 @@
+/* NOTES V7.6 Theme Fix - loaded last */
+html, body { transition: background-color .18s ease, color .18s ease; }
+html.dark, html.dark body, body.dark { background:#020617 !important; color:#e2e8f0 !important; color-scheme: dark; }
+html:not(.dark), html:not(.dark) body { color-scheme: light; }
+html.dark .bg-slate-100, html.dark .bg-slate-50 { background-color:#020617 !important; }
+html.dark .bg-white, html.dark .panel, html.dark .panel-noshadow, html.dark .v72-card, html.dark .v72-menu-card, html.dark .app-link-card, html.dark .division-card, html.dark .scan-option-card, html.dark .geo-card { background:#0f172a !important; border-color:#1e293b !important; color:#e2e8f0 !important; }
+html.dark .text-brand-navy, html.dark .heading, html.dark h1, html.dark h2, html.dark h3 { color:#ffffff !important; }
+html.dark .text-slate-500, html.dark .text-slate-600, html.dark .text-slate-700 { color:#94a3b8 !important; }
+html.dark input, html.dark textarea, html.dark select { background:#020617 !important; color:#e2e8f0 !important; border-color:#334155 !important; }
+html.dark input::placeholder, html.dark textarea::placeholder { color:#64748b !important; }
+html.dark .btn-soft { background:#1e293b !important; color:#e2e8f0 !important; border-color:#334155 !important; }
+html.dark .data-table td { background:#0f172a; color:#e2e8f0; border-bottom-color:#1e293b; }
+html.dark .data-table tr:hover td { background:#111827 !important; }
+html.dark #userDashboard > nav, html.dark #adminDashboard > nav { background:rgba(15,23,42,.94) !important; border-color:#334155 !important; }
+html.dark .mobile-link.active { background:rgba(0,113,189,.22) !important; color:#93c5fd !important; }
+.theme-toggle-active i::before { content:'\e6c8'; }

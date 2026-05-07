@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOTES - Notifikasi dan Evaluasi Kegiatan Tim OJK DIY">
+  <title>NOTES - Portal Operasional</title>
+
+  
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+  
+  
+
+  
+
+  <link rel="stylesheet" href="assets/css/01-core.css">
+  <link rel="stylesheet" href="assets/css/02-enhancement-pack.css">
+  <link rel="stylesheet" href="assets/css/03-ux-division-shift.css">
+  <link rel="stylesheet" href="assets/css/04-v72-full-restore.css">
+  <link rel="stylesheet" href="assets/css/00-theme-fix.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0A192F">
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/core/tailwind.config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>try{const t=localStorage.getItem('notes_theme');const d=t==='dark'||(!t&&localStorage.getItem('notes_dark')==='true');if(d)document.documentElement.classList.add('dark');}catch(e){}</script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <div id="loadingOverlay" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-brand-navy/70 p-4">
+    <div class="panel max-w-sm w-full p-7 text-center" style="animation:scaleIn .18s ease both">
+      <div class="w-14 h-14 mx-auto border-4 border-brand-blue border-t-transparent rounded-full animate-spin"></div>
+      <h3 class="heading font-extrabold text-lg mt-4">Memproses</h3>
+      <p id="loadingText" class="text-sm text-slate-500 mt-1">Mohon tunggu sebentar...</p>
+    </div>
+  </div>
+
+  <div id="modalGlobal" class="fixed inset-0 z-[9998] hidden items-center justify-center bg-black/55 p-4">
+    <div class="panel w-full max-w-4xl overflow-hidden" style="animation:scaleIn .18s ease both">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="modalTitle" class="heading text-xl font-extrabold text-brand-navy dark:text-white">Informasi</h3>
+          <p id="modalSubTitle" class="text-xs text-slate-500 mt-1 hidden"></p>
+        </div>
+        <button class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 hover:text-red-600" onclick="tutupModal()">
+          <i class="ph ph-x text-xl"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 max-h-[72vh] overflow-auto scrollbar text-sm leading-7"></div>
+      <div id="modalFooter" class="px-6 py-4 bg-slate-50 dark:bg-slate-900 flex justify-end gap-2">
+        <button class="btn btn-navy" onclick="tutupModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="fixed inset-0 z-[9997] hidden items-center justify-center bg-black/55 p-4">
+    <div class="panel w-full max-w-md overflow-hidden" style="animation:scaleIn .18s ease both">
+      <div class="p-6">
+        <div class="w-14 h-14 rounded-2xl bg-yellow-100 text-yellow-700 flex items-center justify-center mb-4">
+          <i class="ph ph-warning-circle text-3xl"></i>
+        </div>
+        <h3 id="confirmTitle" class="heading text-xl font-extrabold text-brand-navy dark:text-white">Konfirmasi</h3>
+        <p id="confirmText" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-7"></p>
+      </div>
+      <div class="p-5 bg-slate-50 dark:bg-slate-900 flex justify-end gap-2">
+        <button class="btn btn-soft" onclick="jawabKonfirmasi(false)">Batal</button>
+        <button class="btn btn-navy" onclick="jawabKonfirmasi(true)">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="loginPage" class="view active relative overflow-hidden">
+    <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline>
+      <source src="https://ik.imagekit.io/logojkdiy/Background.mp4?updatedAt=1775699936061" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-brand-navy/75"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,113,189,.45),transparent_32%),radial-gradient(circle_at_80%_70%,rgba(255,255,255,.16),transparent_28%)]"></div>
+
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="grid lg:grid-cols-2 gap-8 max-w-6xl w-full items-center">
+        <div class="hidden lg:block text-white">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2 mb-6">
+            <i class="ph ph-shield-check"></i>
+            <span class="font-bold text-sm">Portal Operasional</span>
+          </div>
+          <h1 class="heading text-5xl xl:text-6xl font-black leading-tight">NOTES</h1>
+          <p class="mt-4 text-xl text-blue-100 max-w-xl">Notifikasi dan Evaluasi Kegiatan Tim OJK untuk absensi, pelaporan kerja harian, izin/sakit, serta ekstraksi laporan profesional.</p>
+          <div class="grid grid-cols-3 gap-4 mt-8 max-w-xl">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><i class="ph ph-calendar-check text-3xl"></i><p class="font-extrabold mt-2">Absensi</p><p class="text-xs text-blue-100">Hadir otomatis</p></div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><i class="ph ph-file-pdf text-3xl"></i><p class="font-extrabold mt-2">Laporan</p><p class="text-xs text-blue-100">PDF/Word foto</p></div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><i class="ph ph-users-three text-3xl"></i><p class="font-extrabold mt-2">Admin</p><p class="text-xs text-blue-100">Kelola magang</p></div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[2rem] shadow-2xl p-6 sm:p-8 w-full max-w-md mx-auto border border-white/50">
+          <div class="text-center mb-7">
+            <div class="logo-panel mb-4">
+              <img src="https://ik.imagekit.io/logojkdiy/App%20Web%20=%20Notes.png?updatedAt=1777993446768" class="logo-gif" alt="Logo NOTES Animasi">
+            </div>
+            <h2 class="heading text-3xl font-black text-brand-navy dark:text-white">Masuk NOTES</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Silakan masuk menggunakan akun terdaftar.</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 dark:bg-slate-800 p-1 mb-6">
+            <button id="tabLogin" class="auth-tab btn py-2 px-2 bg-white dark:bg-slate-950 shadow-sm" onclick="tampilkanAuth('login')">Masuk</button>
+            <button id="tabDaftar" class="auth-tab btn py-2 px-2 text-slate-600 dark:text-slate-300" onclick="tampilkanAuth('daftar')">Daftar</button>
+            <button id="tabLupa" class="auth-tab btn py-2 px-2 text-slate-600 dark:text-slate-300" onclick="tampilkanAuth('lupa')">Lupa</button>
+          </div>
+
+          <form id="formLogin" class="auth-view space-y-5">
+            <div class="floating"><input id="loginEmail" type="email" placeholder=" " autocomplete="email" required><label>Email</label></div>
+            <div class="floating">
+              <input id="loginPassword" type="password" placeholder=" " autocomplete="current-password" required>
+              <label>Password</label>
+              <button type="button" onclick="togglePassword('loginPassword')" class="absolute right-3 top-3 w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"><i class="ph ph-eye"></i></button>
+            </div>
+            <button class="btn btn-primary w-full" type="submit"><i class="ph ph-sign-in"></i>Masuk Portal</button>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 text-xs text-slate-600 dark:text-slate-300 leading-6">
+              <b>Akun Contoh:</b><br>
+              Admin: admin@notes.test / admin123<br>
+              User: user@notes.test / user123
+            </div>
+          </form>
+
+          <form id="formDaftar" class="auth-view hidden space-y-5">
+            <div class="floating"><input id="daftarNama" type="text" placeholder=" " required><label>Nama Lengkap</label></div>
+            <div class="floating"><input id="daftarEmail" type="email" placeholder=" " required><label>Email</label></div>
+            <div class="floating"><input id="daftarWa" type="tel" placeholder=" " required><label>Nomor WhatsApp</label></div>
+            <div class="floating"><input id="daftarPassword" type="password" placeholder=" " required oninput="ukurPassword()"><label>Password</label></div>
+            <div><div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div id="passwordMeter" class="h-full w-0 bg-red-500 transition-all"></div></div><p id="passwordHint" class="text-xs text-slate-500 mt-2">Gunakan minimal 6 karakter, huruf besar, angka, dan simbol.</p></div>
+            <button class="btn btn-navy w-full" type="submit"><i class="ph ph-user-plus"></i>Kirim Pendaftaran</button>
+          </form>
+
+          <form id="formLupa" class="auth-view hidden space-y-5">
+            <div class="rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 p-4 text-sm text-blue-800 dark:text-blue-200 leading-6">Masukkan email terdaftar. Sistem akan mengirim instruksi reset password simulasi.</div>
+            <div class="floating"><input id="lupaEmail" type="email" placeholder=" " required><label>Email Terdaftar</label></div>
+            <button class="btn btn-primary w-full" type="submit"><i class="ph ph-paper-plane-tilt"></i>Kirim Instruksi Reset</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="userDashboard" class="view bg-slate-100 dark:bg-slate-950">
+    <div class="lg:flex min-h-screen">
+      <aside class="hidden lg:flex fixed inset-y-0 left-0 w-72 bg-brand-navy text-white p-5 flex-col z-40">
+        <div class="flex items-center gap-3 mb-7">
+          <div class="logo-panel-sm"><img src="https://ik.imagekit.io/logojkdiy/App%20Web%20=%20Notes.png?updatedAt=1777993446768" class="logo-gif-sm" alt="Logo NOTES"></div>
+          <div><div class="heading text-xl font-black">NOTES</div><div class="text-xs text-blue-200">Dashboard Tim Kerja</div></div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-4 mb-5">
+          <div class="flex items-center gap-3">
+            <div id="userAvatarSide" class="w-11 h-11 rounded-2xl bg-brand-blue flex items-center justify-center font-black">U</div>
+            <div class="min-w-0"><p id="userNamaSide" class="font-extrabold truncate">Pengguna</p><p id="userEmailSide" class="text-xs text-blue-200 truncate">email</p></div>
+          </div>
+        </div>
+        <nav class="space-y-2 flex-1 overflow-auto scrollbar pr-1">
+          <button data-nav-user="userHome" class="sidebar-link active" onclick="navigasiUser('userHome')"><i class="ph ph-house text-xl"></i>Beranda</button>
+          <button data-nav-user="userLapor" class="sidebar-link" onclick="navigasiUser('userLapor')"><i class="ph ph-pencil-simple-line text-xl"></i>Lapor Kerja</button>
+          <button data-nav-user="userRiwayat" class="sidebar-link" onclick="navigasiUser('userRiwayat')"><i class="ph ph-clock-counter-clockwise text-xl"></i>Riwayat</button>
+          <button data-nav-user="userIzin" class="sidebar-link" onclick="navigasiUser('userIzin')"><i class="ph ph-first-aid-kit text-xl"></i>Izin/Sakit</button>
+          <button data-nav-user="userProfil" class="sidebar-link" onclick="navigasiUser('userProfil')"><i class="ph ph-user-circle text-xl"></i>Profil</button>
+        </nav>
+        <div class="space-y-2 pt-4">
+          <button class="btn w-full bg-white/10 text-white hover:bg-white/20" onclick="toggleModeGelap()"><i class="ph ph-moon"></i>Mode Gelap</button>
+          <button class="btn w-full bg-red-500/15 text-red-100 hover:bg-red-600 hover:text-white" onclick="aksiLogout()"><i class="ph ph-sign-out"></i>Logout</button>
+        </div>
+      </aside>
+
+      <main class="lg:ml-72 w-full min-h-screen p-4 sm:p-6 lg:p-8 pb-28">
+        <div class="lg:hidden panel p-4 mb-4 flex items-center justify-between">
+          <div class="flex items-center gap-3"><div class="logo-panel-sm"><img src="https://ik.imagekit.io/logojkdiy/App%20Web%20=%20Notes.png?updatedAt=1777993446768" class="logo-gif-sm" alt="Logo NOTES"></div><div><div class="heading font-black text-brand-navy dark:text-white">NOTES</div><div class="text-xs text-slate-500">Tim Kerja</div></div></div>
+          <div class="flex gap-2"><button class="btn btn-soft px-3" onclick="toggleModeGelap()"><i class="ph ph-moon"></i></button><button class="btn btn-soft px-3" onclick="aksiLogout()"><i class="ph ph-sign-out"></i></button></div>
+        </div>
+        <div id="userHome" class="subview active"></div>
+        <div id="userLapor" class="subview"></div>
+        <div id="userRiwayat" class="subview"></div>
+        <div id="userIzin" class="subview"></div>
+        <div id="userProfil" class="subview"></div>
+      </main>
+    </div>
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white dark:bg-slate-900 border-t dark:border-slate-800 z-40 grid grid-cols-5 shadow-2xl">
+      <button data-mobile-user="userHome" class="mobile-link active" onclick="navigasiUser('userHome')"><i class="ph ph-house text-2xl"></i><span>Home</span></button>
+      <button data-mobile-user="userLapor" class="mobile-link" onclick="navigasiUser('userLapor')"><i class="ph ph-pencil-simple-line text-2xl"></i><span>Lapor</span></button>
+      <button data-mobile-user="userRiwayat" class="mobile-link" onclick="navigasiUser('userRiwayat')"><i class="ph ph-clock-counter-clockwise text-2xl"></i><span>Riwayat</span></button>
+      <button data-mobile-user="userIzin" class="mobile-link" onclick="navigasiUser('userIzin')"><i class="ph ph-first-aid-kit text-2xl"></i><span>Izin</span></button>
+      <button data-mobile-user="userProfil" class="mobile-link" onclick="navigasiUser('userProfil')"><i class="ph ph-user-circle text-2xl"></i><span>Profil</span></button>
+    </nav>
+  </section>
+
+  <section id="adminDashboard" class="view bg-slate-100 dark:bg-slate-950">
+    <div class="lg:flex min-h-screen">
+      <aside class="hidden lg:flex fixed inset-y-0 left-0 w-72 bg-brand-navy text-white p-5 flex-col z-40">
+        <div class="flex items-center gap-3 mb-7">
+          <div class="logo-panel-sm"><img src="https://ik.imagekit.io/logojkdiy/App%20Web%20=%20Notes.png?updatedAt=1777993446768" class="logo-gif-sm" alt="Logo NOTES"></div>
+          <div><div class="heading text-xl font-black">NOTES</div><div class="text-xs text-blue-200">Dashboard Admin OJK DIY</div></div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-4 mb-5">
+          <div class="flex items-center gap-3"><div id="adminAvatarSide" class="w-11 h-11 rounded-2xl bg-brand-blue flex items-center justify-center font-black">A</div><div class="min-w-0"><p id="adminNamaSide" class="font-extrabold truncate">Admin</p><p id="adminEmailSide" class="text-xs text-blue-200 truncate">email</p></div></div>
+        </div>
+        <nav class="space-y-2 flex-1 overflow-auto scrollbar pr-1">
+          <button data-nav-admin="adminHome" class="sidebar-link active" onclick="navigasiAdmin('adminHome')"><i class="ph ph-gauge text-xl"></i>Beranda</button>
+          <button data-nav-admin="adminApproval" class="sidebar-link" onclick="navigasiAdmin('adminApproval')"><i class="ph ph-user-check text-xl"></i>Approval</button>
+          <button data-nav-admin="adminKelola" class="sidebar-link" onclick="navigasiAdmin('adminKelola')"><i class="ph ph-users-three text-xl"></i>Kelola Tim</button>
+          <button data-nav-admin="adminLaporan" class="sidebar-link" onclick="navigasiAdmin('adminLaporan')"><i class="ph ph-file-arrow-down text-xl"></i>Pusat Laporan</button>
+          <button data-nav-admin="adminLogGenerate" class="sidebar-link" onclick="navigasiAdmin('adminLogGenerate')"><i class="ph ph-clock-countdown text-xl"></i>Log Generate</button>
+          <button data-nav-admin="adminBroadcast" class="sidebar-link" onclick="navigasiAdmin('adminBroadcast')"><i class="ph ph-envelope-simple text-xl"></i>Broadcast</button>
+          <button data-nav-admin="adminPengaturan" class="sidebar-link" onclick="navigasiAdmin('adminPengaturan')"><i class="ph ph-gear-six text-xl"></i>Pengaturan</button>
+        </nav>
+        <div class="space-y-2 pt-4"><button class="btn w-full bg-white/10 text-white hover:bg-white/20" onclick="toggleModeGelap()"><i class="ph ph-moon"></i>Mode Gelap</button><button class="btn w-full bg-red-500/15 text-red-100 hover:bg-red-600 hover:text-white" onclick="aksiLogout()"><i class="ph ph-sign-out"></i>Logout</button></div>
+      </aside>
+
+      <main class="lg:ml-72 w-full min-h-screen p-4 sm:p-6 lg:p-8 pb-28">
+        <div class="lg:hidden panel p-4 mb-4 flex items-center justify-between">
+          <div class="flex items-center gap-3"><div class="logo-panel-sm"><img src="https://ik.imagekit.io/logojkdiy/App%20Web%20=%20Notes.png?updatedAt=1777993446768" class="logo-gif-sm" alt="Logo NOTES"></div><div><div class="heading font-black text-brand-navy dark:text-white">NOTES</div><div class="text-xs text-slate-500">Admin OJK DIY</div></div></div>
+          <div class="flex gap-2"><button class="btn btn-soft px-3" onclick="toggleModeGelap()"><i class="ph ph-moon"></i></button><button class="btn btn-soft px-3" onclick="aksiLogout()"><i class="ph ph-sign-out"></i></button></div>
+        </div>
+        <div id="adminHome" class="subview active"></div>
+        <div id="adminApproval" class="subview"></div>
+        <div id="adminKelola" class="subview"></div>
+        <div id="adminLaporan" class="subview"></div>
+        <div id="adminLogGenerate" class="subview"></div>
+        <div id="adminBroadcast" class="subview"></div>
+        <div id="adminPengaturan" class="subview"></div>
+      </main>
+    </div>
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white dark:bg-slate-900 border-t dark:border-slate-800 z-40 grid grid-cols-7 shadow-2xl">
+      <button data-mobile-admin="adminHome" class="mobile-link active" onclick="navigasiAdmin('adminHome')"><i class="ph ph-gauge text-xl"></i><span>Home</span></button>
+      <button data-mobile-admin="adminApproval" class="mobile-link" onclick="navigasiAdmin('adminApproval')"><i class="ph ph-user-check text-xl"></i><span>OK</span></button>
+      <button data-mobile-admin="adminKelola" class="mobile-link" onclick="navigasiAdmin('adminKelola')"><i class="ph ph-users-three text-xl"></i><span>Tim</span></button>
+      <button data-mobile-admin="adminLaporan" class="mobile-link" onclick="navigasiAdmin('adminLaporan')"><i class="ph ph-file-arrow-down text-xl"></i><span>Lap</span></button>
+      <button data-mobile-admin="adminLogGenerate" class="mobile-link" onclick="navigasiAdmin('adminLogGenerate')"><i class="ph ph-clock-countdown text-xl"></i><span>Log</span></button>
+      <button data-mobile-admin="adminBroadcast" class="mobile-link" onclick="navigasiAdmin('adminBroadcast')"><i class="ph ph-envelope-simple text-xl"></i><span>Email</span></button>
+      <button data-mobile-admin="adminPengaturan" class="mobile-link" onclick="navigasiAdmin('adminPengaturan')"><i class="ph ph-gear-six text-xl"></i><span>Set</span></button>
+    </nav>
+  </section>
+
+
+
+
+<!-- ==========================================================
+     NOTES ENHANCEMENT PACK v2
+     Absensi Wajib + Lembur + Foto Embed + PWA + Admin Controls
+     Catatan: blok ini menambah fitur tanpa menghapus fitur sebelumnya.
+========================================================== -->
+
+
+<div id="pwaBanner" class="pwa-banner">
+  <div class="flex items-center gap-4">
+    <img src="https://ik.imagekit.io/logojkdiy/App%20Web%20=%20Notes.png?updatedAt=1777993446768" class="w-14 h-14 rounded-2xl object-contain bg-white border" alt="NOTES App">
+    <div class="flex-1 min-w-0">
+      <h3 class="heading font-black text-brand-navy dark:text-white">Pasang NOTES sebagai App</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-300 mt-1">Akses absensi, laporan, dan lembur lebih cepat dari layar utama perangkat.</p>
+    </div>
+    <button class="btn btn-primary py-2" onclick="pasangPWA()">Pasang</button>
+    <button class="btn btn-soft py-2" onclick="tutupPWABanner(true)">Nanti</button>
+  </div>
+</div>
+
+<div id="fullscreenWarning" class="fullscreen-warning">
+  <i class="ph ph-warning-circle"></i> Mode layar penuh keluar. Silakan aktifkan kembali.
+</div>
+
+
+
+
+
+<!-- ==========================================================
+     NOTES UX & DIVISION PACK v3
+     Mobile App Launcher + Bottom Dock Simpel + Divisi Wizard
+     Shift Settings + Secure Face/QR Attendance Options
+     Catatan keamanan: QR rekan tidak dijadikan satu-satunya validasi;
+     tetap dikombinasikan dengan GPS/role/divisi/token kedaluwarsa.
+========================================================== -->
+
+
+
+
+
+<!-- ==========================================================
+     NOTES APP V7.2 - FULL RESTORE UPGRADE PACK
+     Upgrade dari V7/V7.1 tanpa menghapus menu lama.
+     Tambahan: profil detail editable untuk Petugas/SPV/Kepala BM,
+     scan barcode ruangan via kamera HP, 9 divisi operasional,
+     setup wizard, role permission, panduan, dan panel admin tambahan.
+========================================================== -->
+<section id="setupPage" class="view bg-slate-100 dark:bg-slate-950 min-h-screen">
+  <div class="min-h-screen p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+    <div class="w-full max-w-6xl">
+      <div class="panel overflow-hidden">
+        <div class="bg-brand-navy text-white p-6 lg:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-2 mb-4 text-sm font-extrabold"><i class="ph ph-rocket-launch"></i> Instalasi Awal NOTES</div>
+            <h1 class="heading text-3xl lg:text-5xl font-black">Setup Awal Aplikasi</h1>
+            <p class="text-blue-100 mt-2 max-w-2xl">Konfigurasi identitas, akun Kepala BM, lokasi kerja, 8 divisi utama, role menu, checklist, barcode, dan panduan operasional.</p>
+          </div>
+          <div class="logo-panel-sm bg-white"><img src="https://ik.imagekit.io/logojkdiy/App%20Web%20=%20Notes.png?updatedAt=1777993446768" class="logo-gif-sm" alt="NOTES"></div>
+        </div>
+        <div class="p-5 lg:p-7">
+          <div id="v72SetupProgress" class="flex flex-wrap gap-2 mb-6"></div>
+          <div id="v72SetupBody"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-7 pt-5 border-t dark:border-slate-800">
+            <button id="v72BtnBack" class="btn btn-soft" onclick="v72SetupPrev()"><i class="ph ph-arrow-left"></i>Kembali</button>
+            <div class="flex flex-wrap gap-2 justify-end">
+              <button class="btn btn-soft" onclick="v72SkipSetupForPreview()"><i class="ph ph-eye"></i>Lihat Aplikasi</button>
+              <button id="v72BtnNext" class="btn btn-primary" onclick="v72SetupNext()">Lanjut<i class="ph ph-arrow-right"></i></button>
+              <button id="v72BtnFinish" class="btn btn-success hidden" onclick="v72FinishSetup()"><i class="ph ph-check-circle"></i>Selesaikan Setup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-xs text-slate-500 mt-4">NOTES siap digunakan setelah konfigurasi awal selesai.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+  <script src="assets/js/integration/api-client.js"></script>
+  <script src="assets/js/core/app-core.js"></script>
+  <script src="assets/js/packs/02-enhancement-pack.js"></script>
+  <script src="assets/js/packs/03-ux-division-shift.js"></script>
+  <script src="assets/js/packs/04-v72-full-restore-upgrade.js"></script>
+  <script src="assets/js/packs/05-full-menu-bootstrap.js"></script>
+  <script src="assets/js/features/checklist.js"></script>
+  <script src="assets/js/features/barcode-asset.js"></script>
+  <script src="assets/js/features/divisi-role-shift.js"></script>
+  <script src="assets/js/features/report-export.js"></script>
+  <script src="assets/js/features/notification-premium.js"></script>
+  <script src="assets/js/integration/backend-adapter.js"></script>
+  <script src="assets/js/integration/theme-fix.js"></script>
+  <script src="assets/js/integration/github-pages-boot.js"></script>
+</body>
+</html>

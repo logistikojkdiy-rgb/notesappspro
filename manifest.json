@@ -1,0 +1,10 @@
+{
+  "name": "NOTES Theme Fixed",
+  "short_name": "NOTES",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0A192F",
+  "background_color": "#0A192F",
+  "icons": []
+}

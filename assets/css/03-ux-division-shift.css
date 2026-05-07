@@ -1,0 +1,46 @@
+/* notesUXDivisionPackStyle */
+@media(max-width:1023px){
+    main.lg\:ml-72{padding-bottom:110px!important;}
+    #userDashboard>nav,
+    #adminDashboard>nav{
+      left:12px!important;right:12px!important;bottom:12px!important;inset-x:auto!important;
+      border-radius:28px!important;overflow:hidden!important;border:1px solid rgba(226,232,240,.9)!important;
+      box-shadow:0 22px 70px rgba(15,23,42,.22)!important;
+      grid-template-columns:repeat(4,minmax(0,1fr))!important;
+      padding:6px!important;
+      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+      background:rgba(255,255,255,.92)!important;
+    }
+    .dark #userDashboard>nav,.dark #adminDashboard>nav{background:rgba(15,23,42,.92)!important;border-color:#334155!important;}
+    #userDashboard>nav .mobile-link:nth-child(n+5),
+    #adminDashboard>nav .mobile-link:nth-child(n+5){display:none!important;}
+    .mobile-link{border-radius:22px!important;padding:.62rem .2rem!important;font-size:.64rem!important;}
+    .mobile-link.active{background:#EAF6FF!important;color:#0071BD!important;}
+    .dark .mobile-link.active{background:rgba(0,113,189,.2)!important;color:#93c5fd!important;}
+  }
+  .app-launcher-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+  @media(min-width:640px){.app-launcher-grid{grid-template-columns:repeat(6,minmax(0,1fr));}}
+  @media(min-width:1024px){.app-launcher-grid{grid-template-columns:repeat(8,minmax(0,1fr));}}
+  .app-link-card{border:1px solid #e2e8f0;background:#fff;border-radius:24px;padding:14px 8px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;transition:.18s;box-shadow:0 10px 30px rgba(15,23,42,.06);}
+  .dark .app-link-card{background:#0f172a;border-color:#1e293b;}
+  .app-link-card:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(15,23,42,.12);border-color:#0071BD;}
+  .app-link-icon{width:46px;height:46px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:25px;box-shadow:0 14px 30px rgba(15,23,42,.14);}
+  .app-link-title{font-size:11px;font-weight:900;color:#0A192F;line-height:1.15;}
+  .dark .app-link-title{color:#e2e8f0;}
+  .wizard-step{display:none;}
+  .wizard-step.active{display:block;animation:slideUp .22s ease both;}
+  .step-pill{display:flex;align-items:center;gap:8px;border-radius:999px;padding:8px 12px;background:#f1f5f9;color:#64748b;font-size:12px;font-weight:900;}
+  .step-pill.active{background:#dbeafe;color:#1d4ed8;}
+  .dark .step-pill{background:#1e293b;color:#cbd5e1;}.dark .step-pill.active{background:rgba(29,78,216,.25);color:#bfdbfe;}
+  .division-card{border:1px solid #e2e8f0;background:#fff;border-radius:26px;padding:18px;box-shadow:0 14px 42px rgba(15,23,42,.07);}
+  .dark .division-card{background:#0f172a;border-color:#1e293b;}
+  .shift-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#f8fafc;border:1px solid #e2e8f0;padding:7px 10px;font-size:12px;font-weight:900;color:#334155;}
+  .dark .shift-chip{background:#020617;border-color:#334155;color:#cbd5e1;}
+  .scan-option-card{border:1px solid #e2e8f0;border-radius:24px;padding:18px;background:#fff;transition:.18s;}
+  .dark .scan-option-card{background:#0f172a;border-color:#1e293b;}
+  .scan-option-card:hover{border-color:#0071BD;transform:translateY(-2px);}
+  .qr-token-box{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:.12em;border-radius:22px;border:1px dashed #94a3b8;background:#f8fafc;padding:18px;text-align:center;font-size:24px;font-weight:900;color:#0A192F;}
+  .dark .qr-token-box{background:#020617;color:#e2e8f0;border-color:#475569;}
+  .fake-barcode{height:72px;border-radius:16px;background:repeating-linear-gradient(90deg,#0f172a 0 3px,#fff 3px 6px,#0f172a 6px 9px,#fff 9px 15px);border:8px solid #fff;box-shadow:inset 0 0 0 1px #e2e8f0;}
+  .dark .fake-barcode{border-color:#e2e8f0;}
+  .face-preview{width:100%;max-height:300px;border-radius:24px;background:#020617;object-fit:cover;border:1px solid #334155;}
